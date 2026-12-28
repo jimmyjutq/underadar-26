@@ -8,9 +8,10 @@ permissions:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - { os: macos-latest, script: mac, file: 'dist/*.dmg' }
+          - { os: macos-15-intel, script: mac, file: 'dist/*.dmg' }
           - { os: windows-latest, script: win, file: 'dist/*.exe' }
     runs-on: ${{ matrix.os }}
     steps:
@@ -19,17 +20,10 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       - run: npm run ${{ matrix.script }}
-      - uses: actions/upload-artifact@v7
-        with: { name: '${{ matrix.script }}', path: '${{ matrix.file }}', if-no-files-found: error }
-  release:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with: { path: apps, merge-multiple: true }
-      - env: { GH_TOKEN: '${{ github.token }}' }
+      - name: Put it in Releases
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           V="v$(node -p "require('./package.json').version")"
-          gh release create "$V" apps/* --title "Underadar 26 $V" --notes-file RELEASE.md --target "$GITHUB_SHA" \
-            || gh release upload "$V" apps/* --clobber
+          gh release create "$V" --title "Underadar 26 $V" --notes-file RELEASE.md --target "$GITHUB_SHA" || gh release view "$V" > /dev/null
+          gh release upload "$V" ${{ matrix.file }} --clobber
