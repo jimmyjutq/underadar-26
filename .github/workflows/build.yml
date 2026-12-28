@@ -1,0 +1,35 @@
+# Builds the Mac and Windows apps on GitHub's computers and puts them in Releases.
+# Start it from the Actions tab, with "Run workflow".
+name: Build apps
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: macos-latest, script: mac, file: 'dist/*.dmg' }
+          - { os: windows-latest, script: win, file: 'dist/*.exe' }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run ${{ matrix.script }}
+      - uses: actions/upload-artifact@v7
+        with: { name: '${{ matrix.script }}', path: '${{ matrix.file }}', if-no-files-found: error }
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: apps, merge-multiple: true }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          gh release create "$V" apps/* --title "Underadar 26 $V" --notes-file RELEASE.md --target "$GITHUB_SHA" \
+            || gh release upload "$V" apps/* --clobber
