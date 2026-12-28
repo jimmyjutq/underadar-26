@@ -4,6 +4,8 @@ Interactive metro maps of Shanghai (in Chinese) and Singapore (in English): movi
 
 上海地铁（中文）和新加坡地铁（英文）互动线路图：模拟运行、路线规划、车站历史、历史时间轴，还可以自己画线路。
 
+**Open the map in your browser 在浏览器中打开：** https://jimmyjutq.github.io/underadar-26/
+
 ## Download 下载
 
 Get the Mac or Windows file from **Releases** on the right of this page.
