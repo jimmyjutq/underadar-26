@@ -42,7 +42,8 @@
       "category": "public.app-category.travel",
       "identity": "-",
       "hardenedRuntime": false,
-      "artifactName": "Underadar-26-${version}-mac.${ext}"
+      "artifactName": "Underadar-26-${version}-mac.${ext}",
+      "icon": "build/icon.png"
     },
     "win": {
       "target": [
@@ -53,7 +54,8 @@
           ]
         }
       ],
-      "artifactName": "Underadar-26-${version}-windows.${ext}"
+      "artifactName": "Underadar-26-${version}-windows.${ext}",
+      "icon": "build/icon-win.png"
     },
     "nsis": {
       "oneClick": true,

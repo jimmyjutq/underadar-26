@@ -1,3 +1,5 @@
+<img src="build/icon.png" width="128" alt="Underadar 26 icon">
+
 # Underadar 26
 
 Interactive metro maps of Shanghai (in Chinese) and Singapore (in English): moving trains, a trip planner, station histories, a timeline and your own DIY lines.
