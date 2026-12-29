@@ -1,8 +1,10 @@
 # Builds the Mac and Windows apps on GitHub's computers and puts them in Releases.
-# Start it from the Actions tab, with "Run workflow".
+# Starts when a version tag such as v3.2.2 is pushed, or from the Actions tab with "Run workflow".
 name: Build apps
 on:
   workflow_dispatch:
+  push:
+    tags: ['v*']
 permissions:
   contents: write
 jobs:

@@ -1,7 +1,7 @@
 {
   "name": "underadar-26",
   "productName": "Underadar 26",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "description": "Interactive metro maps of Shanghai and Singapore",
   "author": "Underadar 26",
   "private": true,
@@ -17,20 +17,47 @@
   },
   "build": {
     "appId": "io.github.underadar26",
-    "files": ["main.js", "docs/**/*"],
-    "electronLanguages": ["en", "zh_CN", "en-US", "zh-CN"],
-    "directories": { "output": "dist" },
+    "files": [
+      "main.js",
+      "docs/**/*"
+    ],
+    "electronLanguages": [
+      "en",
+      "zh_CN",
+      "en-US",
+      "zh-CN"
+    ],
+    "directories": {
+      "output": "dist"
+    },
     "mac": {
-      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
       "category": "public.app-category.travel",
       "identity": "-",
       "hardenedRuntime": false,
       "artifactName": "Underadar-26-${version}-mac.${ext}"
     },
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "artifactName": "Underadar-26-${version}-windows.${ext}"
     },
-    "nsis": { "oneClick": true, "perMachine": false }
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    }
   }
 }
