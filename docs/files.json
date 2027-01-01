@@ -1,5 +1,5 @@
 {
-"version": "3.4.1",
+"version": "3.4.2",
 "shell": 1,
 "files": {
 "app.webmanifest": [
@@ -355,8 +355,8 @@
 91684
 ],
 "index.html": [
-"14164fc1cfb05476aa53890962745b5a2cedf5c0e561ca5ddcbd41d8fbaff844",
-428447
+"b3077ee4e5ae6965654eed14614c8324cc2193da2b7b7a701c5842dbf460c77d",
+429164
 ],
 "sg.json": [
 "236bd5a9588eb8fad7f8e7a3b541fa16b7b3173d19066d02720fa14f35bda112",
@@ -367,7 +367,7 @@
 645431
 ],
 "sw.js": [
-"9e11a7e1cc9498cf2fd48157fc184357153e7007e115e9aa84fa20c15afa76af",
+"b7d50caaa9e2a3c732bf8dbd4e765f09195019d705ec110261f916c6dd34d1e0",
 9865
 ]
 }
