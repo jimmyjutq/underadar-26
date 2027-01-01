@@ -1203,7 +1203,7 @@ function srcs(s,w){const z=city==='sh',wk=w?(z?'维基百科':'Wikipedia'):'',q=
  if(s.story)row(z?'历史故事':'Story',s.gk?'根据常识整理，未逐条核对出处':[...new Set([...(s.ss||[]).map(x=>E(x[0])),wk])].filter(Boolean).join(z?'、':', '));
  if(z&&s.o)row('出入口',s.exs==='b'?`百度百科，${s.exd?`转引上海地铁官网数据，截至${ym(s.exd)}`:'数据日期不详'}${s.exw?`；维基百科记载为${s.exw}个`:''}${s.exg?`；${s.exg}`:''}`:s.ex?wk:'');else if(!z&&s.ex)row('Exits',s.ev[0]?.[0]==='2026-12-26'?'Land Transport Guru':'LTA DataMall');
  return q.length?`<footer class="in ft"><h2>${z?'资料来源':'Sources'}</h2><dl>${q.join('')}</dl></footer>`:''}
-function story(s){const t=T(),c=cur.L[(s.l[0]||s.f[0])],ev=[...s.ev.map(e=>[e[0],e[1]])];
+function story(s){const t=T(),c=cur.L[s.id==='sh-hongkouzuqiuchang'?'8':s.l[0]||s.f[0]],ev=[...s.ev.map(e=>[e[0],e[1]])];
  const nb=cur.lines.filter(l=>s.l.includes(l.id)||s.f.includes(l.id)).map(l=>{const a=new Set;for(const p of l.p)p.forEach((n,i)=>{if(n===s.n){if(p[i-1])a.add(p[i-1]);if(p[i+1])a.add(p[i+1])}});return`<div>${badge(l.id,s.f.includes(l.id))}${[...a].map(n=>`<a href="#${cur.N[n].id}">${E(n)}</a>`).join('')}</div>`}).join('');
  const w=s.w&&`https://${city==='sh'?'zh':'en'}.wikipedia.org/wiki/${encodeURIComponent(s.w.replace(/ /g,'_'))}`,dp=cur.dep.filter(p=>p.at===s.n);
  $('hist').style.setProperty('--c',c.c);$('hist').innerHTML=`<div class="top" style="background:${c.c};color:${c.t}"><div class="in"><a href="#${city==='sh'?'shanghai':'singapore'}">${t.back}</a><h1>${E(s.n)}</h1>${s.en||s.zh?`<div class="en">${E(s.en||s.zh)}</div>`:''}<div class="bs">${codes(s)}</div>${SHEN[s.id]?`<img class="shen${/^#?f/i.test(c.t)?' w':''}" src="${SHEN.src}" alt="上海申花" width="121" height="120">`:''}</div></div>
