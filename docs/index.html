@@ -249,20 +249,20 @@ header>.seg{margin-right:auto;background:var(--bg);box-shadow:0 2px 14px #0003;b
 @media(max-width:760px) and (prefers-reduced-motion:no-preference){#upd{animation-name:upddn}@keyframes upddn{from{opacity:0;transform:translateY(-20px)}}}
 /* one measure for everything that floats: 10px to the edge, and an inner corner is always the outer corner minus the gap, so both have the same center */
 @media(max-width:760px){
-#app{--gap:10px;--R:34px}
-header{padding:10px var(--gap) 0}header>.seg{height:44px;padding:3px;border-radius:22px;corner-shape:round}header>.seg button{height:38px;padding:0 15px}header>.seg button,header>.seg.sgl::before{border-radius:19px;corner-shape:round}
-header>.thm,#lyb,#zoom button{border-radius:22px;corner-shape:round}#zoom{right:var(--gap);gap:8px}#gos{left:var(--gap);gap:8px}#gos a{min-height:44px;padding:0 17px;border-radius:22px;corner-shape:round}.simm #dyb{right:var(--gap);min-height:44px;border-radius:22px;corner-shape:round}
-#side,.timm #side,.dye #side{left:var(--gap);right:var(--gap);bottom:calc(var(--gap) + env(safe-area-inset-bottom)*.5);border-radius:var(--R);corner-shape:round}
+#app{--gap:10px;--R:20px}
+header{padding:10px var(--gap) 0}header>.seg{height:44px;padding:3px;border-radius:calc(12px*var(--g2,1));corner-shape:superellipse(1.7)}header>.seg button{height:38px;padding:0 15px}header>.seg button,header>.seg.sgl::before{border-radius:calc(9px*var(--g2,1));corner-shape:superellipse(1.7)}
+header>.thm,#lyb,#zoom button{border-radius:calc(12px*var(--g2,1));corner-shape:superellipse(1.7)}#zoom{right:var(--gap);gap:8px}#gos{left:var(--gap);gap:8px}#gos a{min-height:44px;padding:0 17px;border-radius:calc(12px*var(--g2,1));corner-shape:superellipse(1.7)}.simm #dyb{right:var(--gap);min-height:44px;border-radius:calc(12px*var(--g2,1));corner-shape:superellipse(1.7)}
+#side,.timm #side,.dye #side{left:var(--gap);right:var(--gap);bottom:calc(var(--gap) + env(safe-area-inset-bottom)*.5);border-radius:calc(var(--R)*var(--g2,1));corner-shape:superellipse(1.7)}
 #hdl{position:absolute;z-index:3;left:50%;top:0;width:96px;height:12px;margin-left:-48px}#hdl::before{width:36px;height:4px;margin:3px auto 0;border-radius:2px}
-#side>#find{margin:var(--gap);height:48px}#side>#find input{height:48px;padding:0 18px 1px 44px;border-radius:calc(var(--R) - var(--gap));corner-shape:round}#find::before{content:"";position:absolute;z-index:1;left:17px;top:15px;width:18px;height:18px;background:var(--mute);pointer-events:none;-webkit-mask:var(--gl) center/contain no-repeat;mask:var(--gl) center/contain no-repeat;--gl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='7.6' cy='7.6' r='5.6'/%3E%3Cpath d='m12 12 4.4 4.4'/%3E%3C/svg%3E")}
-#hits{top:54px;border-radius:24px;corner-shape:round;padding:6px}#hits button{border-radius:18px;corner-shape:round;padding:6px 14px}
-#tabs{margin:0 calc(var(--R) - var(--gap) - 8px)}#tabs button{min-height:44px}
-.sbs{padding:12px 16px 10px}.sbs .seg,#sim .seg,#tim .seg{border-radius:22px;corner-shape:round}.sbs .seg button,.sbs .seg.sgl::before,#sim .seg button,#sim .seg.sgl::before,#tim .seg button,#tim .seg.sgl::before{border-radius:19px;corner-shape:round}
-#list,#sim,#tim,#dyp{padding-bottom:calc(var(--R) + 6px)!important}
-#lyw{right:var(--gap);top:62px;padding:8px 18px;border-radius:26px;corner-shape:round}
-#card{border:0;padding:16px;border-radius:30px;corner-shape:round;box-shadow:0 8px 34px #0004,0 0 0 1px light-dark(#0000000d,#ffffff1f)}#card>*{position:relative}#card .ends button,#card .go{border-radius:14px;corner-shape:round}
-#msg{left:var(--gap);border-radius:16px;corner-shape:round;padding:6px 14px}#t-cap{left:var(--gap);max-width:calc(100% - 20px);border:0;border-radius:22px;corner-shape:round;padding:10px 16px 11px;box-shadow:0 2px 14px #0003}
-#upd{border-radius:32px;corner-shape:round;padding:10px 10px 10px 22px}#upd button{border-radius:22px;corner-shape:round}}
+#side>#find{margin:var(--gap);height:48px}#side>#find input{height:48px;padding:0 18px 1px 44px;border-radius:calc((var(--R) - var(--gap))*var(--g2,1));corner-shape:superellipse(1.7)}#find::before{content:"";position:absolute;z-index:1;left:17px;top:15px;width:18px;height:18px;background:var(--mute);pointer-events:none;-webkit-mask:var(--gl) center/contain no-repeat;mask:var(--gl) center/contain no-repeat;--gl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='7.6' cy='7.6' r='5.6'/%3E%3Cpath d='m12 12 4.4 4.4'/%3E%3C/svg%3E")}
+#hits{top:54px;border-radius:calc(14px*var(--g2,1));corner-shape:superellipse(1.7);padding:6px}#hits button{border-radius:calc(8px*var(--g2,1));corner-shape:superellipse(1.7);padding:6px 14px}
+#tabs{margin:0 16px}#tabs button{min-height:44px}
+.sbs{padding:12px 16px 10px}.sbs .seg,#sim .seg,#tim .seg{border-radius:calc(11px*var(--g2,1));corner-shape:superellipse(1.7)}.sbs .seg button,.sbs .seg.sgl::before,#sim .seg button,#sim .seg.sgl::before,#tim .seg button,#tim .seg.sgl::before{border-radius:calc(8px*var(--g2,1));corner-shape:superellipse(1.7)}
+#list,#sim,#tim,#dyp{padding-bottom:26px!important}
+#lyw{right:var(--gap);top:62px;padding:8px 18px;border-radius:calc(16px*var(--g2,1));corner-shape:superellipse(1.7)}
+#card{border:0;padding:16px;border-radius:calc(20px*var(--g2,1));corner-shape:superellipse(1.7);box-shadow:0 8px 34px #0004,0 0 0 1px light-dark(#0000000d,#ffffff1f)}#card>*{position:relative}#card .ends button,#card .go{border-radius:calc(8px*var(--g2,1));corner-shape:superellipse(1.7)}
+#msg{left:var(--gap);border-radius:calc(10px*var(--g2,1));corner-shape:superellipse(1.7);padding:6px 14px}#t-cap{left:var(--gap);max-width:calc(100% - 20px);border:0;border-radius:calc(14px*var(--g2,1));corner-shape:superellipse(1.7);padding:10px 16px 11px;box-shadow:0 2px 14px #0003}
+#upd{border-radius:calc(20px*var(--g2,1));corner-shape:superellipse(1.7);padding:10px 10px 10px 22px}#upd button{border-radius:calc(10px*var(--g2,1));corner-shape:superellipse(1.7)}}
 #gme{pointer-events:none}.mep{fill:#0a84ff;opacity:.2;animation:mep 2.2s ease-in-out infinite}.mew{fill:#fff;filter:drop-shadow(0 1px 3px #0006)}.meb{fill:#0a84ff}@keyframes mep{50%{opacity:.08;transform:scale(1.25)}}@media(prefers-reduced-motion:reduce){.mep{animation:none}}
 #z-me[hidden]{display:none!important}#zoom #z-me[aria-pressed=true]{color:#0a84ff}#z-me[aria-pressed=true] path{fill:currentColor}#z-me.wt svg{animation:pul 1.2s ease-in-out infinite}
 </style>
