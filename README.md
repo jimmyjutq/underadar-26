@@ -27,7 +27,7 @@ Unofficial personal project, not affiliated with Shanghai Metro, SMRT, SBS Trans
 
 个人非官方项目，与上海地铁、SMRT、SBS Transit、LTA 无关联，标志归各自所有者所有。列车为模拟运行，并非实时数据。
 
-Data: LTA DataMall, OpenStreetMap contributors via cheeaun/sgraildata (ODbL), Wikipedia (CC BY-SA), Baidu Baike. Photos of Singapore trains: Wikimedia Commons, credited under each picture. The drawings of Shanghai trains belong to their original artists.
+Data: LTA DataMall, OpenStreetMap contributors via cheeaun/sgraildata (ODbL), Wikipedia (CC BY-SA), Baidu Baike. Photos of Singapore trains: Wikimedia Commons, credited under each picture. The drawings of Shanghai trains belong to their original artists. Photo of the refurbished Line 3 train: [Hatsuchiri](https://commons.wikimedia.org/wiki/File:PM216%E5%9E%8B03001%E5%8F%B7%E8%BD%A6%E7%BB%84%E5%87%BA%E7%AB%99.jpg), CC BY-SA 4.0, cropped.
 
 ## Files
 
