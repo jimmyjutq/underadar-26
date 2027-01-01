@@ -8,6 +8,9 @@ Interactive metro maps of Shanghai (in Chinese) and Singapore (in English): movi
 
 **Open the map in your browser 在浏览器中打开：** https://jimmyjutq.github.io/underadar-26/
 
+**On a phone 手机上：** open the link, then choose **Add to Home Screen** (iPhone: Safari → Share; Android: the browser menu). It opens like an app and works offline.
+打开链接，再选择**添加到主屏幕**（iPhone：Safari → 分享；Android：浏览器菜单）。可以像应用一样打开，离线也能用。
+
 ## Download 下载
 
 Get the Mac or Windows file from **Releases** on the right of this page.
