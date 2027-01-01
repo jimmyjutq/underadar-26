@@ -1,7 +1,7 @@
 {
   "name": "underadar-26",
   "productName": "Underadar 26",
-  "version": "3.2.3",
+  "version": "3.3.0",
   "description": "Interactive metro maps of Shanghai and Singapore",
   "author": "Underadar 26",
   "private": true,
@@ -19,6 +19,8 @@
     "appId": "io.github.underadar26",
     "files": [
       "main.js",
+      "preload.js",
+      "update.js",
       "docs/**/*"
     ],
     "electronLanguages": [

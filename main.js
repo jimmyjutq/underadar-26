@@ -4,7 +4,8 @@ const path = require('node:path')
 const fs = require('node:fs')
 const { pathToFileURL } = require('node:url')
 
-const ROOT = path.join(__dirname, 'docs')
+const update = require('./update')
+
 const HOME = 'underadar://app/index.html'
 const zh = () => app.getLocale().toLowerCase().startsWith('zh')
 
@@ -15,6 +16,7 @@ protocol.registerSchemesAsPrivileged([
 
 function serve (request) {
   const url = new URL(request.url)
+  const ROOT = update.root() // the map that came with the app, or a newer one downloaded since
   const file = path.normalize(path.join(ROOT, decodeURIComponent(url.pathname)))
   if (url.host !== 'app' || !file.startsWith(ROOT + path.sep)) return new Response('Not found', { status: 404 })
   return net.fetch(pathToFileURL(file).toString()).catch(() => new Response('Not found', { status: 404 }))
@@ -43,7 +45,7 @@ function open (url, main) {
     title: 'Underadar 26',
     backgroundColor: '#ffffff',
     show: false,
-    webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false }
   })
   if (s.max) win.maximize()
   win.once('ready-to-show', () => win.show())
@@ -100,6 +102,8 @@ else {
     if (w) { if (w.isMinimized()) w.restore(); w.focus() }
   })
   app.whenReady().then(() => {
+    update.start()
+    app.setAboutPanelOptions({ applicationName: 'Underadar 26', applicationVersion: update.version(), version: '' })
     protocol.handle('underadar', serve)
     menu()
     open(HOME, true)

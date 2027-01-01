@@ -32,5 +32,6 @@ Data: LTA DataMall, OpenStreetMap contributors via cheeaun/sgraildata (ODbL), Wi
 ## Files
 
 - `docs/` is the website, and the app shows the same files. Change it once and both change.
-- `main.js` is the app window.
+- `main.js` is the app window, and `update.js` keeps its map up to date.
+- `docs/files.json` lists the files of the newest version with their checksums. The app reads it to find updates.
 - `npm install`, then `npm start`, runs the app on your own computer.
