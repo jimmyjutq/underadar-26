@@ -298,16 +298,15 @@ const pd=q=>'M'+q.map(p=>p.join(' ')).join('L');
 // out-of-station interchange, drawn as on the official map: one ring per gate line, joined by a bar when the fare continues
 function rings(s){const g=el('g',{},$('gs')),[X,Y]=s.xy,ln=(j,w,c)=>{const a=s.v[j[0]],b=s.v[j[1]],e=el('path',{d:`M${X+a[0]} ${Y+a[1]}L${X+b[0]} ${Y+b[1]}`,'stroke-width':w},g);e.style.stroke=c};
  for(const j of s.vj)ln(j,9.4,'var(--ink)');s.vc=s.v.map(v=>capOf(s,v[2],[X+v[0],Y+v[1]]));for(const[i,v]of s.v.entries()){const q=s.vc[i],c=el(q?'rect':'circle',q?{}:{cx:X+v[0],cy:Y+v[1],r:v[3],'stroke-width':3.6},g);if(q)capSet(c,X+v[0]+q.c[0],Y+v[1]+q.c[1],...q.h,CR,3.6);c.style.fill='var(--bg)';c.style.stroke='var(--ink)'}for(const j of s.vj)ln(j,3,'var(--bg)');return g}
-// transfers in Shanghai are capsules laid across their lines, as on the official map, so every line runs through the middle. c: middle, h: half length, lo: where each line passes
-const CR=8.5;
+// transfers in Shanghai as on the official map: a circle where lines cross at one point, a capsule across lines that run side by side. c: middle, h: half length, lo: where each line passes
+const CR=9.5;
 function capOf(s,ls,P=s.xy,any){if(city!=='sh'&&!any||ls.length<2)return null;const I=[],lo={};
  for(const l of ls){const L=cur.L[l];let b=null;if(L)for(const q of[...L.s,...L.d])for(let i=1;i<q.length;i++){const[x,y]=q[i-1],u=q[i][0]-x,v=q[i][1]-y,n=u*u+v*v;if(n<1e-9)continue;const t=Math.max(0,Math.min(1,((P[0]-x)*u+(P[1]-y)*v)/n)),e=[x+t*u-P[0],y+t*v-P[1]],d=Math.hypot(...e);if(!b||d<b.d)b={d,e,a:(Math.atan2(v,u)*180/Math.PI+360)%180}}
   if(b&&b.d<9){I.push(b);lo[l]=b.e}}
  let far=0,A,B;for(const a of I)for(const b of I){const d=Math.hypot(a.e[0]-b.e[0],a.e[1]-b.e[1]);if(d>far){far=d;A=a.e;B=b.e}}
  const z=5+Math.max(0,Math.min(2,ls.length-2));
  if(far>3){const h=Math.max(z,far/2),g=Math.round(Math.atan2(B[1]-A[1],B[0]-A[0])/Math.PI*4)*Math.PI/4;return{c:[(A[0]+B[0])/2,(A[1]+B[1])/2],h:[Math.cos(g)*h,Math.sin(g)*h],lo}}
- let g=135,w=-1;for(const a of[135,45,90,0]){const m=Math.min(90,...I.map(b=>{const d=Math.abs(b.a-a);return Math.min(d,180-d)}));if(m>w+4){w=m;g=a}}
- return{c:[0,0],h:[Math.cos(g*Math.PI/180)*z,Math.sin(g*Math.PI/180)*z],lo}}
+ return{c:[0,0],h:[0,0],lo}}
 function capSet(e,x,y,hx,hy,r,w){const h=Math.hypot(hx,hy);r=Math.max(0,r);for(const[a,v]of[['x',x-h-r],['y',y-r],['width',2*(h+r)],['height',2*r],['rx',r],['stroke-width',w]])e.setAttribute(a,v.toFixed(2));e.setAttribute('transform',h>.05?`rotate(${(Math.atan2(hy,hx)*180/Math.PI).toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)})`:'')}
 function draw(){$('gu').style.display=city==='sg'?'':'none';for(const g of $('gu').children)g.classList.remove('on');for(const g of['gb','gz','gl','gd','gs'])$(g).textContent='';const bg=cur.bg[0];for(const s of bg.shapes){const e=el('path',{d:s.d,class:s.k},$('gb'));if(s.w)e.setAttribute('stroke-width',s.w)}
  for(const d of bg.dist.d)el('path',{d},$('gz'));$('gz').style.display=$('t-dis').checked?'':'none';
