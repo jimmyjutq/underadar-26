@@ -303,7 +303,7 @@ const CR=9.5;
 function capOf(s,ls,P=s.xy,any){if(city!=='sh'&&!any||ls.length<2)return null;const I=[],lo={};
  for(const l of ls){const L=cur.L[l];let b=null;if(L)for(const q of[...L.s,...L.d])for(let i=1;i<q.length;i++){const[x,y]=q[i-1],u=q[i][0]-x,v=q[i][1]-y,n=u*u+v*v;if(n<1e-9)continue;const t=Math.max(0,Math.min(1,((P[0]-x)*u+(P[1]-y)*v)/n)),e=[x+t*u-P[0],y+t*v-P[1]],d=Math.hypot(...e);if(!b||d<b.d)b={d,e,a:(Math.atan2(v,u)*180/Math.PI+360)%180}}
   if(b&&b.d<9){I.push(b);lo[l]=b.e}}
- let far=0,A,B;for(const a of I)for(const b of I){const d=Math.hypot(a.e[0]-b.e[0],a.e[1]-b.e[1]);if(d>far){far=d;A=a.e;B=b.e}}
+ let far=0,A,B;for(const a of I)for(const b of I){const d=Math.hypot(a.e[0]-b.e[0],a.e[1]-b.e[1]);const t=Math.abs(a.a-b.a);if(d>far&&Math.min(t,180-t)<30){far=d;A=a.e;B=b.e}}
  const z=5+Math.max(0,Math.min(2,ls.length-2));
  if(far>3){const h=Math.max(z,far/2),g=Math.round(Math.atan2(B[1]-A[1],B[0]-A[0])/Math.PI*4)*Math.PI/4;return{c:[(A[0]+B[0])/2,(A[1]+B[1])/2],h:[Math.cos(g)*h,Math.sin(g)*h],lo}}
  return{c:[0,0],h:[0,0],lo}}
@@ -902,7 +902,7 @@ function twoAbreast(seg){const P={};for(const g of seg)(P[[g.a,g.b].sort().join(
 // true when a piece of track turns one way only, that is without a side step
 function even(p){const o=[p[0]];for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/2));for(let j=1;j<=n;j++)o.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n])}
  let S=0,T=0,l=null;for(let i=0;i+4<o.length;i+=4){const a=Math.atan2(o[i+4][1]-o[i][1],o[i+4][0]-o[i][0]);if(l!=null){let d=a-l;d-=2*Math.PI*Math.round(d/2/Math.PI);S+=d;T+=Math.abs(d)}l=a}return T-Math.abs(S)<.35}
-function tPieces(seg){const J={};for(const g of seg){const p=piece(g.l,g.a,g.b).map(q=>[...q]);for(const n of[g.a,g.b]){const j=J[g.l+n],e=p[0];if(!j)J[g.l+n]=e;else if(Math.hypot(j[0]-e[0],j[1]-e[1])<7)p[0]=[...j];p.reverse()}g.raw=p;g.p=even(p)?p:clean(p)}
+function tPieces(seg){const J={};for(const g of seg){const p=piece(g.l,g.a,g.b).map(q=>[...q]);for(const n of[g.a,g.b]){const j=J[g.l+n],e=p[0];if(!j)J[g.l+n]=e;else if(Math.hypot(j[0]-e[0],j[1]-e[1])<7)p[0]=[...j];p.reverse()}g.raw=p;g.p=city==='sh'||even(p)?p:clean(p)}
  twoAbreast(seg);
  // a bend at a station is rounded as well; the line stays under the ring
  const by={};for(const g of seg)for(const n of[g.a,g.b])(by[g.l+' '+n]??=[]).push(g);
